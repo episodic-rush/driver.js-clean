@@ -1,0 +1,25 @@
+{
+  "name": "driverjs-monorepo",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "turbo run dev --filter=driver-playground",
+    "docs:dev": "turbo run dev --filter=driver-docs",
+    "build": "turbo run build",
+    "test": "npx vitest run",
+    "test:e2e": "npx vitest run",
+    "test:driver": "pnpm --dir packages/driver test",
+    "test:run": "turbo run test:run",
+    "test:coverage": "turbo run test:coverage",
+    "lint:package": "turbo run lint:package",
+    "format": "prettier . --write",
+    "release": "GITHUB_TOKEN=$(gh auth token) pnpm --dir packages/driver release"
+  },
+  "devDependencies": {
+    "@types/supertest": "^7.2.1",
+    "prettier": "^3.8.4",
+    "supertest": "^7.2.2",
+    "turbo": "^2.6.5",
+    "vitest": "^4.1.9"
+  }
+}
